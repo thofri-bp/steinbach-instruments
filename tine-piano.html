@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tine Piano · Steinbach Instruments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<style>
+  :root{
+    --void:#0b0908;
+    --void-2:#141110;
+    --void-3:#1b1614;
+    --deep-green:#10281f;
+    --parchment:#ece3d1;
+    --parchment-dim:#b9ae98;
+    --parchment-faint:#83796a;
+    --brass:#c1782f;
+    --brass-bright:#f2a860;
+    --slate:#6b7480;
+    --line: rgba(236,227,209,0.12);
+    --line-strong: rgba(236,227,209,0.22);
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  
+
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(193,120,47,0.14), transparent 55%),
+      linear-gradient(180deg, var(--void-2) 0%, var(--void) 62%, var(--void) 100%);
+  }
+  .hero-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(236,227,209,0.025) 46px 47px);
+    opacity:0.6;
+  }
+  .hero-beam{
+    position:absolute; top:-12%; left:-8%; width:160%; height:170%;
+    transform-origin:0% 0%;
+    background:conic-gradient(from 0deg at 0% 0%,
+      transparent 98deg,
+      rgba(242,168,96,0.025) 116deg,
+      rgba(242,168,96,0.06) 135deg,
+      rgba(242,168,96,0.025) 154deg,
+      transparent 172deg);
+    mix-blend-mode:screen;
+    -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 28%, transparent 57%);
+    mask-image:linear-gradient(180deg, #000 0%, #000 28%, transparent 57%);
+    animation:spotlight 14s ease-in-out infinite alternate;
+  }
+  @keyframes spotlight{
+    from{ transform:rotate(-7deg); }
+    to{ transform:rotate(7deg); }
+  }
+
+  .hero-content{
+    position:relative; z-index:2;
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:120px clamp(20px,5vw,64px) 88px;
+    text-align:center;
+    display:flex; flex-direction:column;
+    justify-content:flex-end;
+    min-height:100svh;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-optical-sizing:auto;
+    font-weight:340;
+    font-size:clamp(4rem, 11vw, 10rem);
+    line-height:0.92;
+    letter-spacing:-0.01em;
+    white-space:nowrap;
+    margin:0 0 28px;
+    color:var(--parchment);
+    text-shadow:0 2px 30px rgba(11,9,8,0.6), 0 0 90px rgba(11,9,8,0.5);
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--brass-bright);
+  }
+  @media (max-width:719px){
+    .hero h1{ white-space:normal; font-size:clamp(3rem, 15vw, 5.5rem); }
+  }
+  .hero-sub{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    letter-spacing:0.05em;
+    color:var(--parchment-dim);
+    margin:0 0 38px;
+  }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:16px; justify-content:center; }
+
+  .btn{
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:15px 30px;
+    border-radius:2px;
+    border:1px solid var(--brass);
+    transition:all 0.25s ease;
+    cursor:pointer;
+    background:none;
+  }
+  .btn-fill{
+    background:linear-gradient(180deg, var(--brass-bright), var(--brass));
+    color:var(--void);
+    border-color:transparent;
+  }
+  .btn-fill:hover{ filter:brightness(1.12); transform:translateY(-1px); }
+  .btn-ghost{ color:var(--parchment-dim); }
+  .btn-ghost:hover{ border-color:var(--brass-bright); color:var(--brass-bright); }
+  .btn-disabled{
+    background:rgba(236,227,209,0.07);
+    border-color:transparent;
+    color:var(--parchment-faint);
+    cursor:not-allowed;
+  }
+  .btn-disabled:hover{ transform:none; filter:none; }
+  .btn-small{ padding:10px 18px; font-size:0.68rem; }
+
+  /* ---------- SECTION GENERIC ---------- */
+  .section{ padding:140px 0; border-bottom:1px solid var(--line); }
+  .section-head{ max-width:640px; margin-bottom:64px; }
+  .section-head h2,
+  .rank-copy h2{
+    font-family:var(--font-display);
+    font-weight:340;
+    font-size:clamp(2rem, 4.2vw, 3.1rem);
+    line-height:1.08;
+    margin:16px 0 0;
+    color:var(--parchment);
+  }
+  .section-head h2 i,
+  .rank-copy h2 i{ color:var(--brass-bright); font-style:italic; font-weight:300; }
+
+  /* ---------- PREVIEW / DEMO PLACEHOLDER ---------- */
+  .rank-section{ background:var(--void-2); }
+  .rank-copy{ max-width:620px; margin-bottom:56px; }
+  .rank-copy p{ color:var(--parchment-dim); }
+
+  .rank-stage{
+    background:var(--void-3);
+    border:1px solid var(--line);
+    border-radius:4px;
+  }
+  .demo-placeholder{
+    min-height:340px;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:16px;
+    text-align:center;
+    padding:48px 24px;
+  }
+  .demo-placeholder-title{
+    font-family:var(--font-display);
+    font-weight:340; font-style:italic;
+    font-size:1.5rem;
+    color:var(--parchment-dim);
+    margin:0;
+  }
+  .demo-placeholder-sub{
+    font-family:var(--font-mono);
+    font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--parchment-faint);
+    margin:0;
+  }
+  .demo-placeholder-keys{
+    display:flex; gap:3px;
+    margin-bottom:10px;
+  }
+  .demo-placeholder-keys span{
+    width:14px; height:58px;
+    border-radius:0 0 2px 2px;
+    background:linear-gradient(180deg, #262019, #17120d);
+    border:1px solid rgba(236,227,209,0.08);
+  }
+  .demo-placeholder-keys span:nth-child(2n){
+    background:linear-gradient(180deg, #3a2c1c, #1d150c);
+  }
+
+  /* ---------- FEATURES ---------- */
+  .feature-row{
+    display:grid; grid-template-columns:120px 1fr; gap:32px;
+    padding:36px 0; border-top:1px solid var(--line);
+  }
+  .feature-row:last-child{ border-bottom:1px solid var(--line); }
+  .feature-num{
+    font-family:var(--font-mono); color:var(--brass); font-size:0.85rem; padding-top:4px;
+  }
+  .feature-row h3{
+    font-family:var(--font-display); font-weight:400; font-size:1.5rem; margin:0 0 10px;
+    color:var(--parchment);
+  }
+  .feature-row p{ margin:0; color:var(--parchment-dim); max-width:640px; }
+  @media (max-width:640px){ .feature-row{ grid-template-columns:1fr; gap:8px; } }
+
+  /* ---------- PLATE (image placeholder, archival style) ---------- */
+  .plate{
+    position:relative;
+    border-radius:3px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(193,120,47,0.12), transparent 60%),
+      linear-gradient(155deg, #211b17, #0e0c0b 70%);
+    border:1px solid var(--line);
+    min-height:260px;
+  }
+  .plate::before{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 5px);
+  }
+  .plate-photo{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    filter:saturate(0.85) contrast(1.02);
+  }
+  .plate::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:45%;
+    background:linear-gradient(180deg, transparent, rgba(11,9,8,0.75));
+    pointer-events:none;
+  }
+  .plate-label{
+    position:absolute; left:14px; bottom:14px; right:14px;
+    z-index:2;
+    display:flex; justify-content:space-between; gap:12px;
+    font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em;
+    color:var(--parchment-dim); text-transform:uppercase;
+  }
+  .plate-label span:last-child{ color:var(--brass); text-align:right; }
+
+  /* ---------- INSTRUMENT STORY ---------- */
+  .instrument{ background:var(--deep-green); border-bottom:1px solid var(--line); }
+  .instrument-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:stretch;
+  }
+  .instrument-text p{ color:#d3e0d2; }
+  .instrument-text strong{ color:var(--parchment); }
+  .pull-quote{
+    font-family:var(--font-display); font-style:italic; font-weight:300;
+    font-size:1.4rem; line-height:1.4; color:var(--brass-bright);
+    margin:34px 0 0; padding-left:22px; border-left:2px solid var(--brass);
+  }
+  .instrument .plate{ min-height:420px; }
+  @media (max-width:860px){ .instrument-grid{ grid-template-columns:1fr; } .instrument .plate{ min-height:280px; } }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:18px;
+  }
+  .gallery-grid .plate:first-child{ min-height:440px; }
+  .gallery-grid .plate{ min-height:210px; }
+  @media (max-width:760px){ .gallery-grid{ grid-template-columns:1fr; } .gallery-grid .plate:first-child{ min-height:260px; } }
+
+  /* ---------- SPECS ---------- */
+  .specs{ background:var(--void-2); }
+  .spec-table{ border-top:1px solid var(--line); }
+  .spec-row{
+    display:grid; grid-template-columns:220px 1fr 1fr;
+    gap:20px; padding:22px 0; border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  .spec-label{ font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--brass); }
+  .spec-value{ font-family:var(--font-display); font-size:1.25rem; font-weight:400; color:var(--parchment); }
+  .spec-sub{ font-family:var(--font-mono); font-size:0.78rem; color:var(--parchment-faint); text-align:right; }
+  @media (max-width:640px){
+    .spec-row{ grid-template-columns:1fr; gap:4px; }
+    .spec-sub{ text-align:left; }
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    text-align:center; padding:160px 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(193,120,47,0.10), transparent 60%),
+      var(--void);
+  }
+  .cta h2{
+    font-family:var(--font-display); font-weight:340;
+    font-size:clamp(2.2rem, 5vw, 3.6rem); margin:14px 0 20px;
+  }
+  .cta p{ color:var(--parchment-dim); max-width:520px; margin:0 auto 40px; }
+  .cta .btn{ display:inline-block; }
+  .cta-fine{ margin-top:40px; font-family:var(--font-mono); font-size:0.7rem; color:var(--parchment-faint); letter-spacing:0.04em; }
+
+  /* ---------- FOOTER ---------- */
+
+  @media (max-width:720px){
+    .section{ padding:88px 0; }
+    .cta{ padding:100px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav-mark">STEINBACH <span>INSTRUMENTS</span></a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li class="nav-item-drop">
+      <a href="instruments.html" class="active">Instruments<span class="caret">▾</span></a>
+      <ul class="nav-drop-menu">
+        <li><a href="historic-organ.html">Historic Organ</a></li>
+        <li><a href="tine-piano.html" class="current">Tine Piano</a></li>
+        <li><a href="transistor-organ.html">Transistor Organ</a></li>
+        <li><a href="reed-piano.html">Reed Piano</a></li>
+      </ul>
+    </li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-beam"></div>
+    <div class="hero-content">
+      <h1>Tine <em>Piano</em></h1>
+      <p class="hero-sub">Electric Stage Piano · Currently in production</p>
+      <div class="hero-actions">
+        <a href="#preview" class="btn btn-fill">Preview</a>
+        <a href="#download" class="btn btn-ghost">Release &middot; Coming soon</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rank-section" id="preview">
+    <div class="wrap">
+      <div class="rank-copy reveal">
+        <div class="eyebrow">Interactive Preview</div>
+        <h2>Touch the <i>tines.</i></h2>
+        <p>Like the Historic Organ, the Tine Piano will feature a playable preview: the original panel, real sampled sound, right here in the browser. The instrument is currently being sampled and edited.</p>
+      </div>
+
+      <div class="rank-stage demo-placeholder reveal">
+        <div class="demo-placeholder-keys" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="demo-placeholder-title">The demo is being built.</p>
+        <p class="demo-placeholder-sub">Sampling in progress &middot; Preview follows</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Built For Warmth</div>
+        <h2>Designed for <i>soul.</i></h2>
+      </div>
+
+      <div class="features">
+        <div class="feature-row reveal">
+          <div class="feature-num">01</div>
+          <div><h3>Key-by-Key Sampling</h3><p>Every key captured individually: no stretching, no shortcuts. Each tine keeps its own attack, its own bark, its own bell-like decay.</p></div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-num">02</div>
+          <div><h3>Multiple Velocity Layers</h3><p>From soft, glassy pianissimo to the growling overdrive of a hard strike, the dynamic response of the original action is preserved across velocity layers.</p></div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-num">03</div>
+          <div><h3>Direct &amp; Amped Signals</h3><p>Captured both directly from the harp and through period-correct amplification, so you can blend studio clarity with vintage stage character.</p></div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-num">04</div>
+          <div><h3>KONTAKT &amp; Standalone</h3><p>Available for Native Instruments KONTAKT and as a standalone app, with a custom GUI in the style of the original panel, in the same series design as the Historic Organ.</p></div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-num">05</div>
+          <div><h3>An Era, Preserved</h3><p>Mechanical electric pianos are ageing: tines break, tolex tears, originals get modified. This library documents one instrument, faithfully, for good.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section instrument" id="instrument">
+    <div class="wrap">
+      <div class="instrument-grid">
+        <div class="instrument-text reveal">
+          <div class="eyebrow">The Instrument</div>
+          <h2 style="font-family:var(--font-display); font-weight:340; font-size:clamp(2rem,4vw,3rem); margin:16px 0 26px;">The sound of a decade. <i style="color:var(--brass-bright); font-style:italic; font-weight:300;">Bottled.</i></h2>
+          <p>The instrument behind this library is a <strong>Fender Rhodes Mark I</strong>: the electric stage piano that defined the sound of soul, jazz and pop throughout the 1970s. Instead of strings, small metal tines ring against electromagnetic pickups: an utterly simple mechanism with an unmistakable voice.</p>
+          <p>Half a century on, well-preserved instruments are becoming rare. Tines fatigue and snap, pickups drift, and many surviving units have been heavily modified away from their original tone.</p>
+          <p class="pull-quote">No two tine pianos sound alike. This one is worth remembering.</p>
+        </div>
+        <div class="plate reveal">
+          <img class="plate-photo" src="assets/images/rhodes-04.jpg" alt="Close-up of the tines and tonebars inside the instrument" loading="lazy" />
+          <div class="plate-label"><span>Plate 01 &middot; Tines &amp; tonebars</span><span>Made in USA</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="recording">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Recording Session</div>
+        <h2>In the <i>studio.</i></h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="plate reveal"><img class="plate-photo" src="assets/images/rhodes-01.jpg" alt="The piano mic'd up in the recording room" loading="lazy" /><div class="plate-label"><span>Plate 02 &middot; Session setup</span><span>01</span></div></div>
+        <div class="plate reveal"><img class="plate-photo" src="assets/images/rhodes-02.jpg" alt="The instrument opened, action and harp exposed" loading="lazy" /><div class="plate-label"><span>Plate 03 &middot; Open instrument</span><span>02</span></div></div>
+        <div class="plate reveal"><img class="plate-photo" src="assets/images/rhodes-03.jpg" alt="Microphone positioned over the tines" loading="lazy" /><div class="plate-label"><span>Plate 04 &middot; Mic on the tines</span><span>03</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section specs" id="technical">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Technical</div>
+        <h2>What&rsquo;s <i>inside.</i></h2>
+      </div>
+      <div class="spec-table reveal">
+        <div class="spec-row"><div class="spec-label">Keys</div><div class="spec-value">73 Keys</div><div class="spec-sub">Sampled individually</div></div>
+        <div class="spec-row"><div class="spec-label">Sample Format</div><div class="spec-value">24-bit / 96 kHz</div><div class="spec-sub">Lossless WAV</div></div>
+        <div class="spec-row"><div class="spec-label">Signals</div><div class="spec-value">DI + Amp</div><div class="spec-sub">Blendable</div></div>
+        <div class="spec-row"><div class="spec-label">Platform</div><div class="spec-value">KONTAKT 8+</div><div class="spec-sub">VST3 + AU + Standalone</div></div>
+        <div class="spec-row"><div class="spec-label">Compatibility</div><div class="spec-value">macOS</div><div class="spec-sub">Apple Silicon (M-series)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="download">
+    <div class="wrap">
+      <div class="eyebrow reveal">In Production</div>
+      <h2 class="reveal">Coming to the series.</h2>
+      <p class="reveal">The Tine Piano is currently being sampled and edited. Like the Historic Organ, it will be released as a complete instrument, for KONTAKT and as a standalone app.</p>
+      <span class="btn btn-disabled reveal" aria-disabled="true">Get the instrument</span>
+      <div class="cta-fine reveal">For KONTAKT 8+ &middot; Standalone app &middot; macOS &middot; Apple Silicon</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-disclaimer">All trademarks are the property of their respective owners and are used solely to identify the instruments that were sampled. No affiliation or endorsement is implied.</p>
+    <div class="footer-bottom">
+      <span>&copy; Steinbach Instruments &middot; Digital Heritage</span>
+      <span><a href="impressum.html">Legal Notice</a> &nbsp;&middot;&nbsp; <a href="datenschutz.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#top">Back to top</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>

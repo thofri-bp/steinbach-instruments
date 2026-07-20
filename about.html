@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About · Steinbach Instruments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<style>
+  :root{
+    --void:#0b0908;
+    --void-2:#141110;
+    --void-3:#1b1614;
+    --parchment:#ece3d1;
+    --parchment-dim:#b9ae98;
+    --parchment-faint:#83796a;
+    --brass:#b58a4a;
+    --brass-bright:#e8c078;
+    --line: rgba(236,227,209,0.12);
+    --line-strong: rgba(236,227,209,0.22);
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  
+
+
+  /* ---------- PAGE HEAD ---------- */
+  .page-head{ padding:200px 0 72px; }
+  .page-head h1{
+    font-family:var(--font-display);
+    font-weight:340;
+    font-size:clamp(2.6rem, 5.5vw, 4.4rem);
+    line-height:1.04;
+    margin:18px 0 24px;
+    color:var(--parchment);
+    max-width:16ch;
+  }
+  .page-head h1 i{ color:var(--brass-bright); font-style:italic; font-weight:300; }
+  .page-head p{
+    max-width:560px;
+    color:var(--parchment-dim);
+    margin:0;
+  }
+
+  /* ---------- PERSON ENTRIES ---------- */
+  .people{ padding-bottom:40px; }
+  .person{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:clamp(32px, 5vw, 72px);
+    align-items:center;
+    padding:96px 0;
+    border-top:1px solid var(--line);
+  }
+  .person:nth-of-type(even){ grid-template-columns:1.2fr 1fr; }
+  .person:nth-of-type(even) .person-visual{ order:2; }
+  .person-visual{
+    position:relative;
+    aspect-ratio:1 / 1;
+    border-radius:3px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(181,138,74,0.14), transparent 70%),
+      linear-gradient(155deg, #1c1714, #0e0c0b 75%);
+  }
+  .person-visual img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center 25%;
+    filter:saturate(0.85);
+  }
+  .person-visual .visual-label{
+    position:absolute; left:14px; bottom:12px; right:14px;
+    z-index:2;
+    display:flex; justify-content:space-between; gap:12px;
+    font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--parchment-dim);
+  }
+  .person-visual .visual-label span:last-child{ color:var(--brass); }
+  .person-visual::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:40%;
+    background:linear-gradient(180deg, transparent, rgba(11,9,8,0.7));
+    pointer-events:none;
+  }
+
+  .person-role{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:14px;
+  }
+  .person-info h2{
+    font-family:var(--font-display);
+    font-weight:340;
+    font-size:clamp(2rem, 3.6vw, 3rem);
+    line-height:1.04;
+    margin:0 0 18px;
+    color:var(--parchment);
+  }
+  .person-info p{
+    color:var(--parchment-dim);
+    max-width:520px;
+    margin:0 0 14px;
+  }
+  .person-info p:last-child{ margin-bottom:0; }
+
+  @media (max-width:860px){
+    .person, .person:nth-of-type(even){ grid-template-columns:1fr; gap:28px; padding:64px 0; }
+    .person:nth-of-type(even) .person-visual{ order:0; }
+    .person-visual{ min-height:320px; }
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    text-align:center;
+    padding:150px 0;
+    border-top:1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(181,138,74,0.10), transparent 60%),
+      var(--void);
+  }
+  .closing h2{
+    font-family:var(--font-display); font-weight:340;
+    font-size:clamp(2rem, 4.4vw, 3.2rem);
+    margin:14px 0 20px;
+    color:var(--parchment);
+  }
+  .closing h2 i{ color:var(--brass-bright); font-style:italic; font-weight:300; }
+  .closing p{ color:var(--parchment-dim); max-width:520px; margin:0 auto 40px; }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:13px 26px;
+    border-radius:2px;
+    border:1px solid var(--brass);
+    color:var(--parchment-dim);
+    transition:all 0.25s ease;
+    cursor:pointer;
+    background:none;
+    display:inline-block;
+  }
+  .btn:hover{ border-color:var(--brass-bright); color:var(--brass-bright); }
+
+  /* ---------- FOOTER ---------- */
+
+  @media (max-width:720px){
+    .page-head{ padding:140px 0 48px; }
+    .closing{ padding:100px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav-mark">STEINBACH <span>INSTRUMENTS</span></a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li class="nav-item-drop">
+      <a href="instruments.html">Instruments<span class="caret">▾</span></a>
+      <ul class="nav-drop-menu">
+        <li><a href="historic-organ.html">Historic Organ</a></li>
+        <li><a href="tine-piano.html">Tine Piano</a></li>
+        <li><a href="transistor-organ.html">Transistor Organ</a></li>
+        <li><a href="reed-piano.html">Reed Piano</a></li>
+      </ul>
+    </li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</header>
+
+<main id="top">
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow reveal">About</div>
+      <h1 class="reveal">Two people. <i>One archive.</i></h1>
+      <p class="reveal">Steinbach Instruments is a two-person project from Hamburg. One of us records, one of us builds: together we turn endangered instruments into software, carefully, one instrument at a time.</p>
+    </div>
+  </section>
+
+  <div class="people">
+    <div class="wrap">
+
+      <article class="person">
+        <div class="person-visual reveal">
+          <img src="assets/images/hauke.jpg" alt="Hauke Steinbach" />
+          <div class="visual-label"><span>Plate A &middot; Hauke</span><span>Audio Engineer</span></div>
+        </div>
+        <div class="person-info reveal">
+          <span class="person-role">Recording &middot; Sound</span>
+          <h2>Hauke Steinbach</h2>
+          <p>Hauke is an audio engineer. He records the instruments on location, from placing the microphones in a village church to editing every single sample, and shapes the sound of each library until it plays like the original.</p>
+          <p>He also runs a mixing and mastering studio in Hamburg, which is where the obsession with honest, unpolished sound comes from.</p>
+        </div>
+      </article>
+
+      <article class="person">
+        <div class="person-visual reveal">
+          <img src="assets/images/jakob.jpg?v=2" alt="Jakob Wulf" />
+          <div class="visual-label"><span>Plate B &middot; Jakob</span><span>3D Artist</span></div>
+        </div>
+        <div class="person-info reveal">
+          <span class="person-role">3D &middot; Renderings &middot; Interfaces</span>
+          <h2>Jakob Wulf</h2>
+          <p>Jakob is a 3D artist with a focus on hard-surface modeling and product renderings. For the archive, he rebuilds each instrument completely in 3D, down to the last stop knob, and creates the renderings you see across this site.</p>
+          <p>From the same model, he then builds the working plugin interface: when you pull a stop or flip a tab in one of our instruments, you are touching the same geometry the camera sees.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="eyebrow reveal">Why We Do This</div>
+      <h2 class="reveal">Instruments deserve to <i>outlive us.</i></h2>
+      <p class="reveal">Every instrument in our archive is real: a single, specific piece of craftsmanship with its own history and its own flaws. We sample them so their voices remain playable long after the mechanics give out.</p>
+      <a href="instruments.html" class="btn reveal">Explore the collection</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; Steinbach Instruments &middot; Digital Heritage</span>
+      <span><a href="impressum.html">Legal Notice</a> &nbsp;&middot;&nbsp; <a href="datenschutz.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#top">Back to top</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>

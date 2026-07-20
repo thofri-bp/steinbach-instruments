@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Instruments · Steinbach Instruments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<style>
+  :root{
+    --void:#0b0908;
+    --void-2:#141110;
+    --void-3:#1b1614;
+    --parchment:#ece3d1;
+    --parchment-dim:#b9ae98;
+    --parchment-faint:#83796a;
+    --brass:#b58a4a;
+    --brass-bright:#e8c078;
+    --line: rgba(236,227,209,0.12);
+    --line-strong: rgba(236,227,209,0.22);
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  
+
+
+  /* ---------- PAGE HEAD ---------- */
+  .page-head{
+    padding:200px 0 72px;
+  }
+  .page-head h1{
+    font-family:var(--font-display);
+    font-weight:340;
+    font-size:clamp(2.6rem, 5.5vw, 4.4rem);
+    line-height:1.04;
+    margin:18px 0 24px;
+    color:var(--parchment);
+    max-width:16ch;
+  }
+  .page-head h1 i{ color:var(--brass-bright); font-style:italic; font-weight:300; }
+  .page-head p{
+    max-width:560px;
+    color:var(--parchment-dim);
+    margin:0;
+  }
+
+  /* ---------- ENTRIES ---------- */
+  .entries{ padding-bottom:40px; }
+  .entry{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:clamp(32px, 5vw, 72px);
+    align-items:center;
+    padding:96px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .entry:last-child{ border-bottom:none; }
+  .entry:nth-of-type(even) .entry-visual{ order:2; }
+  .entry-visual{
+    position:relative;
+    min-height:400px;
+    border-radius:3px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 42%, var(--accent-glow, rgba(181,138,74,0.15)), transparent 70%),
+      linear-gradient(155deg, #1c1714, #0e0c0b 75%);
+  }
+  .entry-visual img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    filter:brightness(0.85);
+  }
+  .entry-visual .visual-label{
+    position:absolute; left:14px; bottom:12px; right:14px;
+    display:flex; justify-content:space-between; gap:12px;
+    font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--parchment-dim);
+  }
+  .entry-visual .visual-label span:last-child{ color:var(--accent, var(--brass)); }
+
+  .entry-num{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    letter-spacing:0.14em;
+    color:var(--accent-bright, var(--brass-bright));
+    margin-bottom:14px;
+  }
+  .entry-info h2{
+    font-family:var(--font-display);
+    font-weight:340;
+    font-size:clamp(2rem, 3.6vw, 3rem);
+    line-height:1.04;
+    margin:0 0 18px;
+    color:var(--parchment);
+  }
+  .entry-info p{
+    color:var(--parchment-dim);
+    max-width:480px;
+    margin:0 0 22px;
+  }
+  .entry-specs{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--parchment-faint);
+    margin:0 0 30px;
+  }
+  .entry-actions{
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+
+  .btn{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:13px 26px;
+    border-radius:2px;
+    border:1px solid var(--accent, var(--brass));
+    color:var(--parchment-dim);
+    transition:all 0.25s ease;
+    cursor:pointer;
+    background:none;
+    display:inline-block;
+  }
+  .btn:hover{
+    border-color:var(--accent-bright, var(--brass-bright));
+    color:var(--accent-bright, var(--brass-bright));
+  }
+  .tag{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:0.65rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    padding:6px 12px;
+    border:1px solid var(--line-strong);
+    border-radius:2px;
+    color:var(--parchment-dim);
+  }
+  .tag.available{
+    border-color:var(--accent, var(--brass));
+    color:var(--accent-bright, var(--brass-bright));
+  }
+
+  @media (max-width:860px){
+    .entry{ grid-template-columns:1fr; gap:28px; padding:64px 0; }
+    .entry:nth-of-type(even) .entry-visual{ order:0; }
+    .entry-visual{ min-height:280px; }
+  }
+
+  /* ---------- GROW CTA ---------- */
+  .grow{
+    text-align:center;
+    padding:150px 0;
+    border-top:1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(181,138,74,0.10), transparent 60%),
+      var(--void);
+  }
+  .grow h2{
+    font-family:var(--font-display); font-weight:340;
+    font-size:clamp(2rem, 4.4vw, 3.2rem);
+    margin:14px 0 20px;
+    color:var(--parchment);
+  }
+  .grow h2 i{ color:var(--brass-bright); font-style:italic; font-weight:300; }
+  .grow p{ color:var(--parchment-dim); max-width:520px; margin:0 auto 40px; }
+
+  /* ---------- FOOTER ---------- */
+
+  @media (max-width:720px){
+    .page-head{ padding:140px 0 48px; }
+    .grow{ padding:100px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav-mark">STEINBACH <span>INSTRUMENTS</span></a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li class="nav-item-drop">
+      <a href="instruments.html" class="active">Instruments<span class="caret">▾</span></a>
+      <ul class="nav-drop-menu">
+        <li><a href="historic-organ.html">Historic Organ</a></li>
+        <li><a href="tine-piano.html">Tine Piano</a></li>
+        <li><a href="transistor-organ.html">Transistor Organ</a></li>
+        <li><a href="reed-piano.html">Reed Piano</a></li>
+      </ul>
+    </li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</header>
+
+<main id="top">
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow reveal">The Collection</div>
+      <h1 class="reveal">An archive of <i>endangered sound.</i></h1>
+      <p class="reveal">Four instruments so far: each one recorded on location, voice by voice, and rebuilt as a playable instrument, for KONTAKT and as a standalone app. Every entry leads to the full story.</p>
+    </div>
+  </section>
+
+  <section class="entries">
+    <div class="wrap">
+
+      <article class="entry" style="--accent:#b58a4a; --accent-bright:#e8c078; --accent-glow:rgba(181,138,74,0.16);">
+        <div class="entry-visual reveal">
+          <img src="assets/images/organ.jpg" alt="The Röver organ, lit in the dark" loading="lazy" />
+          <div class="visual-label"><span>Plate 01 &middot; Heilig-Kreuz-Kirche</span><span>Bevern, DE</span></div>
+        </div>
+        <div class="entry-info reveal">
+          <span class="entry-num">No. 01 &middot; Pipe Organ &middot; 1900s</span>
+          <h2>Historic Organ</h2>
+          <p>A late-romantic German pipe organ, sampled register by register in the church it has inhabited for over a century, with the room&rsquo;s own acoustics built in. Play all 17 stops live in the browser, then take the full instrument home.</p>
+          <p class="entry-specs">17 stops &middot; Multi-mic &middot; 24-bit / 96 kHz &middot; KONTAKT 8+</p>
+          <div class="entry-actions">
+            <a class="btn" href="historic-organ.html">View instrument</a>
+            <span class="tag available">Available</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" style="--accent:#c1782f; --accent-bright:#f2a860; --accent-glow:rgba(193,120,47,0.16);">
+        <div class="entry-visual reveal">
+          <div class="visual-label"><span>Plate 02 &middot; Awaiting photography</span><span>In production</span></div>
+        </div>
+        <div class="entry-info reveal">
+          <span class="entry-num">No. 02 &middot; Electric Piano &middot; 1970s</span>
+          <h2>Tine Piano</h2>
+          <p>The electric stage piano that carried the seventies: hammers striking metal tines over electromagnetic pickups. Sampled key by key across its full dynamic arc, from glassy pianissimo to growling bark.</p>
+          <p class="entry-specs">73 keys &middot; Velocity layers &middot; 24-bit / 96 kHz &middot; KONTAKT 8+</p>
+          <div class="entry-actions">
+            <a class="btn" href="tine-piano.html">View instrument</a>
+            <span class="tag">In production</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" style="--accent:#5fa8a0; --accent-bright:#93d9d0; --accent-glow:rgba(95,168,160,0.14);">
+        <div class="entry-visual reveal">
+          <img src="assets/images/philicorda-render.jpg" alt="The transistor organ, lit in the dark" loading="lazy" />
+          <div class="visual-label"><span>Plate 03 &middot; Transistor Organ</span><span>1960s</span></div>
+        </div>
+        <div class="entry-info reveal">
+          <span class="entry-num">No. 03 &middot; Home Organ &middot; 1960s</span>
+          <h2>Transistor Organ</h2>
+          <p>A 1960s home organ on slender steel legs: rocker tabs, built-in vibrato, and a tone somewhere between reed organ and space age. Designed as living-room furniture, remembered on garage and lounge records.</p>
+          <p class="entry-specs">Rocker tabs &middot; Vibrato on + off &middot; 24-bit / 96 kHz &middot; KONTAKT 8+</p>
+          <div class="entry-actions">
+            <a class="btn" href="transistor-organ.html">View instrument</a>
+            <span class="tag">In production</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" style="--accent:#c65947; --accent-bright:#f09a86; --accent-glow:rgba(198,89,71,0.14);">
+        <div class="entry-visual reveal">
+          <div class="visual-label"><span>Plate 04 &middot; Awaiting photography</span><span>In production</span></div>
+        </div>
+        <div class="entry-info reveal">
+          <span class="entry-num">No. 04 &middot; Reed Piano &middot; 1960s</span>
+          <h2>Reed Piano</h2>
+          <p>An electro-mechanical piano voiced by struck steel reeds: soft, it purrs like a vibraphone; hard, it barks. Every key sampled individually, with the built-in vibrato captured on and off.</p>
+          <p class="entry-specs">64 keys &middot; Vibrato on + off &middot; 24-bit / 96 kHz &middot; KONTAKT 8+</p>
+          <div class="entry-actions">
+            <a class="btn" href="reed-piano.html">View instrument</a>
+            <span class="tag">In production</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="grow">
+    <div class="wrap">
+      <div class="eyebrow reveal">The Archive Grows</div>
+      <h2 class="reveal">Which sound should <i>survive next?</i></h2>
+      <p class="reveal">Every year, playable instruments disappear, and with them voices no recording ever captured in full. If you know an instrument worth preserving, we want to hear about it.</p>
+      <a href="contact.html" class="btn reveal" style="--accent:var(--brass); --accent-bright:var(--brass-bright);">Suggest an instrument</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-disclaimer">All trademarks are the property of their respective owners and are used solely to identify the instruments that were sampled. No affiliation or endorsement is implied.</p>
+    <div class="footer-bottom">
+      <span>&copy; Steinbach Instruments &middot; Digital Heritage</span>
+      <span><a href="impressum.html">Legal Notice</a> &nbsp;&middot;&nbsp; <a href="datenschutz.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#top">Back to top</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>

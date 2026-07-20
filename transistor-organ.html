@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Transistor Organ · Steinbach Instruments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<style>
+  :root{
+    --void:#0b0908;
+    --void-2:#141110;
+    --void-3:#1b1614;
+    --deep-slate:#141f26;
+    --parchment:#ece3d1;
+    --parchment-dim:#b9ae98;
+    --parchment-faint:#83796a;
+    --brass:#5fa8a0;
+    --brass-bright:#93d9d0;
+    --slate:#6b7480;
+    --line: rgba(236,227,209,0.12);
+    --line-strong: rgba(236,227,209,0.22);
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  
+
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-img{
+    position:absolute; top:0; bottom:0; left:50%;
+    width:calc(100svh * 1.333); /* image aspect ratio 2000x1500 */
+    max-width:100%;
+    transform:translateX(-50%);
+    background:url("assets/images/philicorda-render.jpg") center top / cover no-repeat;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(11,9,8,0.35) 0%, rgba(11,9,8,0.05) 36%, rgba(11,9,8,0.18) 45%, rgba(11,9,8,0.88) 72%, var(--void) 90%, var(--void) 100%),
+      radial-gradient(ellipse at 50% 20%, rgba(95,168,160,0.10), transparent 55%);
+  }
+  .hero-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(236,227,209,0.025) 46px 47px);
+    opacity:0.6;
+  }
+  .hero-beam{
+    position:absolute; top:-12%; left:-8%; width:160%; height:170%;
+    transform-origin:0% 0%;
+    background:conic-gradient(from 0deg at 0% 0%,
+      transparent 98deg,
+      rgba(147,217,208,0.025) 116deg,
+      rgba(147,217,208,0.06) 135deg,
+      rgba(147,217,208,0.025) 154deg,
+      transparent 172deg);
+    mix-blend-mode:screen;
+    -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 28%, transparent 57%);
+    mask-image:linear-gradient(180deg, #000 0%, #000 28%, transparent 57%);
+    animation:spotlight 14s ease-in-out infinite alternate;
+  }
+  @keyframes spotlight{
+    from{ transform:rotate(-7deg); }
+    to{ transform:rotate(7deg); }
+  }
+
+  .hero-content{
+    position:relative; z-index:2;
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:120px clamp(20px,5vw,64px) 88px;
+    text-align:center;
+    display:flex; flex-direction:column;
+    justify-content:flex-end;
+    min-height:100svh;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-optical-sizing:auto;
+    font-weight:340;
+    font-size:clamp(3.5rem, 10.5vw, 9.4rem);
+    line-height:0.92;
+    letter-spacing:-0.01em;
+    white-space:nowrap;
+    margin:0 0 28px;
+    color:var(--parchment);
+    text-shadow:0 2px 30px rgba(11,9,8,0.6), 0 0 90px rgba(11,9,8,0.5);
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--brass-bright);
+  }
+  @media (max-width:719px){
+    .hero h1{ white-space:normal; font-size:clamp(3rem, 15vw, 5.5rem); }
+  }
+  .hero-sub{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    letter-spacing:0.05em;
+    color:var(--parchment-dim);
+    margin:0 0 38px;
+  }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:16px; justify-content:center; }
+
+  .btn{
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:15px 30px;
+    border-radius:2px;
+    border:1px solid var(--brass);
+    transition:all 0.25s ease;
+    cursor:pointer;
+    background:none;
+  }
+  .btn-fill{
+    background:linear-gradient(180deg, var(--brass-bright), var(--brass));
+    color:var(--void);
+    border-color:transparent;
+  }
+  .btn-fill:hover{ filter:brightness(1.12); transform:translateY(-1px); }
+  .btn-ghost{ color:var(--parchment-dim); }
+  .btn-ghost:hover{ border-color:var(--brass-bright); color:var(--brass-bright); }
+  .btn-disabled{
+    background:rgba(236,227,209,0.07);
+    border-color:transparent;
+    color:var(--parchment-faint);
+    cursor:not-allowed;
+  }
+  .btn-disabled:hover{ transform:none; filter:none; }
+  .btn-small{ padding:10px 18px; font-size:0.68rem; }
+
+  /* ---------- SECTION GENERIC ---------- */
+  .section{ padding:140px 0; border-bottom:1px solid var(--line); }
+  .section-head{ max-width:640px; margin-bottom:64px; }
+  .section-head h2,
+  .rank-copy h2{
+    font-family:var(--font-display);
+    font-weight:340;
+    font-size:clamp(2rem, 4.2vw, 3.1rem);
+    line-height:1.08;
+    margin:16px 0 0;
+    color:var(--parchment);
+  }
+  .section-head h2 i,
+  .rank-copy h2 i{ color:var(--brass-bright); font-style:italic; font-weight:300; }
+
+  /* ---------- PREVIEW / DEMO PLACEHOLDER ---------- */
+  .rank-section{ background:var(--void-2); }
+  .rank-copy{ max-width:620px; margin-bottom:56px; }
+  .rank-copy p{ color:var(--parchment-dim); }
+
+  .rank-stage{
+    background:var(--void-3);
+    border:1px solid var(--line);
+    border-radius:4px;
+  }
+  .demo-placeholder{
+    min-height:340px;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:16px;
+    text-align:center;
+    padding:48px 24px;
+  }
+  .demo-placeholder-title{
+    font-family:var(--font-display);
+    font-weight:340; font-style:italic;
+    font-size:1.5rem;
+    color:var(--parchment-dim);
+    margin:0;
+  }
+  .demo-placeholder-sub{
+    font-family:var(--font-mono);
+    font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--parchment-faint);
+    margin:0;
+  }
+  .demo-placeholder-tabs{
+    display:flex; gap:6px;
+    margin-bottom:10px;
+  }
+  .demo-placeholder-tabs span{
+    width:30px; height:44px;
+    border-radius:3px;
+    background:linear-gradient(180deg, #232a2c 0 50%, #161b1c 50% 100%);
+    border:1px solid rgba(236,227,209,0.08);
+  }
+  .demo-placeholder-tabs span:nth-child(2n){
+    background:linear-gradient(180deg, #1a2f2c 0 50%, #12201e 50% 100%);
+    border-color:rgba(95,168,160,0.22);
+  }
+
+  /* ---------- FEATURES ---------- */
+  .feature-row{
+    display:grid; grid-template-columns:120px 1fr; gap:32px;
+    padding:36px 0; border-top:1px solid var(--line);
+  }
+  .feature-row:last-child{ border-bottom:1px solid var(--line); }
+  .feature-num{
+    font-family:var(--font-mono); color:var(--brass); font-size:0.85rem; padding-top:4px;
+  }
+  .feature-row h3{
+    font-family:var(--font-display); font-weight:400; font-size:1.5rem; margin:0 0 10px;
+    color:var(--parchment);
+  }
+  .feature-row p{ margin:0; color:var(--parchment-dim); max-width:640px; }
+  @media (max-width:640px){ .feature-row{ grid-template-columns:1fr; gap:8px; } }
+
+  /* ---------- PLATE (image placeholder, archival style) ---------- */
+  .plate{
+    position:relative;
+    border-radius:3px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(95,168,160,0.10), transparent 60%),
+      linear-gradient(155deg, #1a2022 0%, #0e0c0b 70%);
+    border:1px solid var(--line);
+    min-height:260px;
+  }
+  .plate::before{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 5px);
+  }
+  .plate-photo{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    filter:saturate(0.85) contrast(1.02);
+  }
+  .plate::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:45%;
+    background:linear-gradient(180deg, transparent, rgba(11,9,8,0.75));
+    pointer-events:none;
+  }
+  .plate-label{
+    position:absolute; left:14px; bottom:14px; right:14px;
+    z-index:2;
+    display:flex; justify-content:space-between; gap:12px;
+    font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em;
+    color:var(--parchment-dim); text-transform:uppercase;
+  }
+  .plate-label span:last-child{ color:var(--brass); text-align:right; }
+
+  /* ---------- INSTRUMENT STORY ---------- */
+  .instrument{ background:var(--deep-slate); border-bottom:1px solid var(--line); }
+  .instrument-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:stretch;
+  }
+  .instrument-text p{ color:#cfdde2; }
+  .instrument-text strong{ color:var(--parchment); }
+  .pull-quote{
+    font-family:var(--font-display); font-style:italic; font-weight:300;
+    font-size:1.4rem; line-height:1.4; color:var(--brass-bright);
+    margin:34px 0 0; padding-left:22px; border-left:2px solid var(--brass);
+  }
+  .instrument .plate{ min-height:420px; }
+  @media (max-width:860px){ .instrument-grid{ grid-template-columns:1fr; } .instrument .plate{ min-height:280px; } }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:18px;
+  }
+  .gallery-grid .plate:first-child{ min-height:440px; }
+  .gallery-grid .plate{ min-height:210px; }
+  @media (max-width:760px){ .gallery-grid{ grid-template-columns:1fr; } .gallery-grid .plate:first-child{ min-height:260px; } }
+
+  /* ---------- SPECS ---------- */
+  .specs{ background:var(--void-2); }
+  .spec-table{ border-top:1px solid var(--line); }
+  .spec-row{
+    display:grid; grid-template-columns:220px 1fr 1fr;
+    gap:20px; padding:22px 0; border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  .spec-label{ font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--brass); }
+  .spec-value{ font-family:var(--font-display); font-size:1.25rem; font-weight:400; color:var(--parchment); }
+  .spec-sub{ font-family:var(--font-mono); font-size:0.78rem; color:var(--parchment-faint); text-align:right; }
+  @media (max-width:640px){
+    .spec-row{ grid-template-columns:1fr; gap:4px; }
+    .spec-sub{ text-align:left; }
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    text-align:center; padding:160px 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(95,168,160,0.09), transparent 60%),
+      var(--void);
+  }
+  .cta h2{
+    font-family:var(--font-display); font-weight:340;
+    font-size:clamp(2.2rem, 5vw, 3.6rem); margin:14px 0 20px;
+  }
+  .cta p{ color:var(--parchment-dim); max-width:520px; margin:0 auto 40px; }
+  .cta .btn{ display:inline-block; }
+  .cta-fine{ margin-top:40px; font-family:var(--font-mono); font-size:0.7rem; color:var(--parchment-faint); letter-spacing:0.04em; }
+
+  /* ---------- FOOTER ---------- */
+
+  @media (max-width:720px){
+    .section{ padding:88px 0; }
+    .cta{ padding:100px 0; }
+    .hero-img{
+      -webkit-mask-image:none; mask-image:none;
+      background-size:auto 100%;
+      background-position:center -14svh; /* negative = Bild nach oben schieben */
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav-mark">STEINBACH <span>INSTRUMENTS</span></a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li class="nav-item-drop">
+      <a href="instruments.html" class="active">Instruments<span class="caret">▾</span></a>
+      <ul class="nav-drop-menu">
+        <li><a href="historic-organ.html">Historic Organ</a></li>
+        <li><a href="tine-piano.html">Tine Piano</a></li>
+        <li><a href="transistor-organ.html" class="current">Transistor Organ</a></li>
+        <li><a href="reed-piano.html">Reed Piano</a></li>
+      </ul>
+    </li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-bg"></div>
+    <div class="hero-beam"></div>
+    <div class="hero-content">
+      <h1>Transistor <em>Organ</em></h1>
+      <p class="hero-sub">Transistor Home Organ · Currently in production</p>
+      <div class="hero-actions">
+        <a href="#preview" class="btn btn-fill">Preview</a>
+        <a href="#download" class="btn btn-ghost">Release &middot; Coming soon</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rank-section" id="preview">
+    <div class="wrap">
+      <div class="rank-copy reveal">
+        <div class="eyebrow">Interactive Preview</div>
+        <h2>Flip the <i>tabs.</i></h2>
+        <p>Like the Historic Organ, the Transistor Organ will feature a playable preview: the original rocker tabs, real sampled sound, right here in the browser. The instrument is currently being sampled and edited.</p>
+      </div>
+
+      <div class="rank-stage demo-placeholder reveal">
+        <div class="demo-placeholder-tabs" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="demo-placeholder-title">The demo is being built.</p>
+        <p class="demo-placeholder-sub">Sampling in progress &middot; Preview follows</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Built For Charm</div>
+        <h2>Designed for the <i>living room.</i></h2>
+      </div>
+
+      <div class="features">
+        <div class="feature-row reveal">
+          <div class="feature-num">01</div>
+          <div><h3>Every Voice Tab Sampled</h3><p>Each rocker-tab voice captured in isolation: the reedy flutes, the buzzing strings, and every combination you can flip together.</p></div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-num">02</div>
+          <div><h3>Vibrato, Both Ways</h3><p>The built-in vibrato is part of this organ&rsquo;s personality. Every voice is sampled with and without it, switchable just like on the original panel.</p></div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-num">03</div>
+          <div><h3>Honest Transistor Tone</h3><p>No polishing, no de-noising into sterility. The slight hum, the key click, the character of 1960s circuitry, captured as it really sounds.</p></div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-num">04</div>
+          <div><h3>KONTAKT &amp; Standalone</h3><p>Available for Native Instruments KONTAKT and as a standalone app, with a custom GUI in the style of the original panel, in the same series design as the Historic Organ.</p></div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-num">05</div>
+          <div><h3>Consumer Electronics, Preserved</h3><p>Mass-produced instruments die quietly: circuits drift, capacitors fail, units get scrapped. This library keeps one of them alive for good.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section instrument" id="instrument">
+    <div class="wrap">
+      <div class="instrument-grid">
+        <div class="instrument-text reveal">
+          <div class="eyebrow">The Instrument</div>
+          <h2 style="font-family:var(--font-display); font-weight:340; font-size:clamp(2rem,4vw,3rem); margin:16px 0 26px;">From Dutch living rooms. <i style="color:var(--brass-bright); font-style:italic; font-weight:300;">To the records.</i></h2>
+          <p>The instrument behind this library is a <strong>Philips Philicorda</strong>: launched in the early 1960s as one of the first electronic organs built for the home, an instrument for the family, sold next to radios and record players. Slender steel legs, rocker tabs, and a tone somewhere between reed organ and space age.</p>
+          <p>What was designed as furniture became a cult sound: garage bands, lounge productions and indie records discovered its honest, slightly eccentric voice. Yet surviving units are fading: aging transistors, drifting circuits, and no factory left to repair them.</p>
+          <p class="pull-quote">Built for living rooms. Remembered for records.</p>
+        </div>
+        <div class="plate reveal">
+          <img class="plate-photo" src="assets/images/philicorda-01.jpg" alt="The transistor organ standing on its steel legs in the studio" loading="lazy" />
+          <div class="plate-label"><span>Plate 01 &middot; The instrument</span><span>1960s</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="recording">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Recording Session</div>
+        <h2>In the <i>studio.</i></h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="plate reveal"><img class="plate-photo" src="assets/images/philicorda-02.jpg" alt="Close-up of the rocker tabs and volume knob on the panel" loading="lazy" /><div class="plate-label"><span>Plate 02 &middot; Rocker tabs</span><span>01</span></div></div>
+        <div class="plate reveal"><img class="plate-photo" src="assets/images/philicorda-04.jpg" alt="The instrument opened, speaker and electronics exposed" loading="lazy" /><div class="plate-label"><span>Plate 03 &middot; Open instrument</span><span>02</span></div></div>
+        <div class="plate reveal"><img class="plate-photo" src="assets/images/philicorda-03.jpg" alt="The transistor circuit boards inside the organ" loading="lazy" /><div class="plate-label"><span>Plate 04 &middot; Transistor boards</span><span>03</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section specs" id="technical">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Technical</div>
+        <h2>What&rsquo;s <i>inside.</i></h2>
+      </div>
+      <div class="spec-table reveal">
+        <div class="spec-row"><div class="spec-label">Voices</div><div class="spec-value">Rocker Tabs</div><div class="spec-sub">Flute + string registers</div></div>
+        <div class="spec-row"><div class="spec-label">Vibrato</div><div class="spec-value">Built-in</div><div class="spec-sub">Sampled on + off</div></div>
+        <div class="spec-row"><div class="spec-label">Sample Format</div><div class="spec-value">24-bit / 96 kHz</div><div class="spec-sub">Lossless WAV</div></div>
+        <div class="spec-row"><div class="spec-label">Platform</div><div class="spec-value">KONTAKT 8+</div><div class="spec-sub">VST3 + AU + Standalone</div></div>
+        <div class="spec-row"><div class="spec-label">Compatibility</div><div class="spec-value">macOS</div><div class="spec-sub">Apple Silicon (M-series)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="download">
+    <div class="wrap">
+      <div class="eyebrow reveal">In Production</div>
+      <h2 class="reveal">Coming to the series.</h2>
+      <p class="reveal">The Transistor Organ is currently being sampled and edited. Like the Historic Organ, it will be released as a complete instrument, for KONTAKT and as a standalone app.</p>
+      <span class="btn btn-disabled reveal" aria-disabled="true">Get the instrument</span>
+      <div class="cta-fine reveal">For KONTAKT 8+ &middot; Standalone app &middot; macOS &middot; Apple Silicon</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-disclaimer">All trademarks are the property of their respective owners and are used solely to identify the instruments that were sampled. No affiliation or endorsement is implied.</p>
+    <div class="footer-bottom">
+      <span>&copy; Steinbach Instruments &middot; Digital Heritage</span>
+      <span><a href="impressum.html">Legal Notice</a> &nbsp;&middot;&nbsp; <a href="datenschutz.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#top">Back to top</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>

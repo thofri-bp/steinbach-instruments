@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact · Steinbach Instruments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<style>
+  :root{
+    --void:#0b0908;
+    --void-2:#141110;
+    --void-3:#1b1614;
+    --parchment:#ece3d1;
+    --parchment-dim:#b9ae98;
+    --parchment-faint:#83796a;
+    --brass:#b58a4a;
+    --brass-bright:#e8c078;
+    --line: rgba(236,227,209,0.12);
+    --line-strong: rgba(236,227,209,0.22);
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  
+
+
+  /* ---------- PAGE HEAD ---------- */
+  .page-head{ padding:200px 0 64px; }
+  .page-head h1{
+    font-family:var(--font-display);
+    font-weight:340;
+    font-size:clamp(2.6rem, 5.5vw, 4.4rem);
+    line-height:1.04;
+    margin:18px 0 24px;
+    color:var(--parchment);
+    max-width:16ch;
+  }
+  .page-head h1 i{ color:var(--brass-bright); font-style:italic; font-weight:300; }
+  .page-head p{
+    max-width:560px;
+    color:var(--parchment-dim);
+    margin:0;
+  }
+
+  /* ---------- MAIL HERO ---------- */
+  .mail-block{ padding:24px 0 88px; }
+  .mail-label{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--parchment-faint);
+    margin:0 0 14px;
+  }
+  .mail-link{
+    display:inline-block;
+    font-family:var(--font-display);
+    font-weight:340;
+    font-size:clamp(1.5rem, 3.8vw, 3rem);
+    line-height:1.1;
+    color:var(--parchment);
+    text-decoration:none;
+    border-bottom:1px solid var(--brass);
+    padding-bottom:6px;
+    transition:color 0.25s ease, border-color 0.25s ease;
+    word-break:break-all;
+  }
+  .mail-link:hover{ color:var(--brass-bright); border-color:var(--brass-bright); }
+  .mail-note{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    color:var(--parchment-faint);
+    margin:22px 0 0;
+  }
+
+  /* ---------- REASONS ---------- */
+  .reasons{ padding:0 0 140px; }
+  .reasons-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:0;
+    border:1px solid var(--line);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .reason{
+    display:block;
+    text-decoration:none;
+    padding:36px 32px 40px;
+    border-right:1px solid var(--line);
+    background:var(--void-3);
+    transition:background 0.25s ease;
+  }
+  .reason:last-child{ border-right:none; }
+  .reason:hover{ background:var(--void-2); }
+  @media (max-width:900px){
+    .reason{ border-right:none; border-bottom:1px solid var(--line); }
+    .reason:last-child{ border-bottom:none; }
+  }
+  .reason .num{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--brass);
+    margin-bottom:16px;
+  }
+  .reason h2{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:1.25rem;
+    margin:0 0 10px;
+    color:var(--parchment);
+    transition:color 0.25s ease;
+  }
+  .reason:hover h2{ color:var(--brass-bright); }
+  .reason p{
+    margin:0;
+    font-size:0.92rem;
+    color:var(--parchment-dim);
+  }
+  .reason .cta{
+    display:inline-block;
+    margin-top:18px;
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--parchment-faint);
+    transition:color 0.25s ease;
+  }
+  .reason:hover .cta{ color:var(--brass-bright); }
+
+  /* ---------- FOOTER ---------- */
+  .footer{ border-top:1px solid var(--line); }
+
+  @media (max-width:720px){
+    .page-head{ padding:140px 0 40px; }
+    .mail-block{ padding:12px 0 64px; }
+    .reasons{ padding-bottom:96px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav-mark">STEINBACH <span>INSTRUMENTS</span></a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li class="nav-item-drop">
+      <a href="instruments.html">Instruments<span class="caret">▾</span></a>
+      <ul class="nav-drop-menu">
+        <li><a href="historic-organ.html">Historic Organ</a></li>
+        <li><a href="tine-piano.html">Tine Piano</a></li>
+        <li><a href="transistor-organ.html">Transistor Organ</a></li>
+        <li><a href="reed-piano.html">Reed Piano</a></li>
+      </ul>
+    </li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</header>
+
+<main id="top">
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow reveal">Contact</div>
+      <h1 class="reveal">Write to <i>the archive.</i></h1>
+      <p class="reveal">Questions about an instrument, an idea for the collection, or something else entirely: we read everything. One mail reaches both of us.</p>
+    </div>
+  </section>
+
+  <section class="mail-block">
+    <div class="wrap">
+      <p class="mail-label reveal">E-Mail</p>
+      <a class="mail-link reveal" href="mailto:mail@haukesteinbach.de">mail@haukesteinbach.de</a>
+      <p class="mail-note reveal">Hamburg, Germany &middot; We usually reply within a few days</p>
+    </div>
+  </section>
+
+  <section class="reasons">
+    <div class="wrap">
+      <div class="reasons-grid reveal">
+
+        <a class="reason" href="mailto:mail@haukesteinbach.de?subject=Support%20%C2%B7%20Steinbach%20Instruments">
+          <span class="num">01</span>
+          <h2>Support</h2>
+          <p>Trouble installing an instrument, questions about KONTAKT compatibility, or something not sounding right: tell us what happened and we will help.</p>
+          <span class="cta">Write a support mail &rarr;</span>
+        </a>
+
+        <a class="reason" href="mailto:mail@haukesteinbach.de?subject=Instrument%20Suggestion">
+          <span class="num">02</span>
+          <h2>Suggest an Instrument</h2>
+          <p>You know an endangered instrument worth preserving? A church organ, a forgotten electric piano, something rarer? The archive grows through tips like yours.</p>
+          <span class="cta">Suggest an instrument &rarr;</span>
+        </a>
+
+        <a class="reason" href="mailto:mail@haukesteinbach.de?subject=Press%20%2F%20Collaboration">
+          <span class="num">03</span>
+          <h2>Press &amp; Collaboration</h2>
+          <p>Writing about the project, planning a feature, or interested in working together? We are happy to share material and talk.</p>
+          <span class="cta">Get in touch &rarr;</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; Steinbach Instruments &middot; Digital Heritage</span>
+      <span><a href="impressum.html">Legal Notice</a> &nbsp;&middot;&nbsp; <a href="datenschutz.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#top">Back to top</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
